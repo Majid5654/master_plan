@@ -30,3 +30,24 @@ Langkah 13 (dispose) digunakan untuk membersihkan controller ketika state sudah 
 Itu adalah bagian penting dari lifecycle StatefulWidget, memastikan aplikasi berjalan efisien dan bebas kebocoran memori
 
 Kumpulkan laporan praktikum Anda berupa link commit atau repository GitHub ke dosen yang telah disepakati !
+
+# Tugas Praktikum 2: InheritedWidget
+
+2.Jelaskan mana yang dimaksud InheritedWidget pada langkah 1 tersebut! Mengapa yang digunakan InheritedNotifier?
+
+-InheritedWidget adalah widget dasar di Flutter yang digunakan untuk mewariskan (mendistribusikan) data ke widget lain di bawahnya dalam tree tanpa harus meneruskan data lewat parameter (constructor).
+
+```dart:
+class PlanProvider extends InheritedNotifier<ValueNotifier<Plan>>
+```
+
+InheritedNotifier digunakan karena mampu menurunkan data sekaligus memantau perubahan dari objek ValueNotifier<Plan>. Setiap kali data berubah, widget yang bergantung pada PlanProvider akan otomatis diperbarui tanpa perlu pemanggilan setState() secara manual.
+
+3. Jelaskan maksud dari method di langkah 3 pada praktikum tersebut! Mengapa dilakukan demikian?
+   -Dua method getter pada langkah 3 digunakan untuk menghitung jumlah tugas yang telah diselesaikan (completedCount) dan menampilkan pesan progres dalam bentuk teks (completenessMessage). Hal ini dilakukan agar logika perhitungan dipisahkan dari tampilan (UI), sehingga kode menjadi lebih rapi, mudah dipelihara, dan dapat digunakan kembali di bagian lain aplikasi
+
+4.Lakukan capture hasil dari Langkah 9 berupa GIF, kemudian jelaskan apa yang telah Anda buat!
+
+![rslt](/IMG/rslt2.gif)
+
+Ketika kita menambah task baru,maka angka dibawah bertambah, jika task sudah di centang, maka 0 of 1
