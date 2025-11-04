@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
-//import '../models/data_layer.dart';
-import '../models/plan.dart';
+import '../models/data_layer.dart';
 
-class PlanProvider extends InheritedNotifier<ValueNotifier<Plan>> {
+class PlanProvider extends InheritedNotifier<ValueNotifier<List<Plan>>> {
   const PlanProvider({
     super.key,
-    required Widget child,
-    required ValueNotifier<Plan> notifier,
-  }) : super(child: child, notifier: notifier);
+    required ValueNotifier<List<Plan>> notifier,
+    required super.child,
+  }) : super(notifier: notifier);
 
-  static ValueNotifier<Plan> of(BuildContext context) {
+  static ValueNotifier<List<Plan>> of(BuildContext context) {
     return context
         .dependOnInheritedWidgetOfExactType<PlanProvider>()!
         .notifier!;
+  }
+
+  @override
+  bool updateShouldNotify(
+    covariant InheritedNotifier<ValueNotifier<List<Plan>>> oldWidget,
+  ) {
+    return notifier != oldWidget.notifier;
   }
 }

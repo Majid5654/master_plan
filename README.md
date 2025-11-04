@@ -1,5 +1,7 @@
 # master_plan
 
+# Tugas Praktikum 1
+
 1. Tugas Praktikum 1: Dasar State dengan Model-View
    Selesaikan langkah-langkah praktikum tersebut, lalu dokumentasikan berupa GIF hasil akhir praktikum beserta penjelasannya di file README.md! Jika Anda menemukan ada yang error atau tidak berjalan dengan baik, silakan diperbaiki.
 
@@ -51,3 +53,11 @@ InheritedNotifier digunakan karena mampu menurunkan data sekaligus memantau peru
 ![rslt](/IMG/rslt2.gif)
 
 Ketika kita menambah task baru,maka angka dibawah bertambah, jika task sudah di centang, maka 0 of 1
+
+# Tugas Praktikum 3: State di Multiple Screens
+
+2. Berdasarkan Praktikum 3 yang telah Anda lakukan, jelaskan maksud dari gambar diagram berikut ini!
+   Diagram tersebut menjelaskan alur perpindahan halaman (screen) dalam aplikasi Flutter berdasarkan Praktikum 3. Pada bagian kiri, ditunjukkan struktur widget dari halaman pertama yaitu PlanCreatorScreen, yang dimulai dari MaterialApp, dilanjutkan PlanProvider sebagai pengelola data, kemudian halaman PlanCreatorScreen yang menggunakan Column untuk menyusun elemen seperti TextField sebagai tempat input data dan Expanded yang berisi ListView untuk menampilkan daftar rencana. Ketika pengguna menekan tombol untuk melanjutkan, aplikasi menggunakan Navigator.push untuk berpindah ke halaman berikutnya, yaitu PlanScreen. Pada diagram kanan diperlihatkan hierarki widget di halaman PlanScreen yang dimulai dari MaterialApp, lalu PlanScreen, kemudian Scaffold sebagai kerangka dasar tampilan, diikuti Column yang menyusun isi halaman. Di dalamnya terdapat Expanded dengan ListView untuk menampilkan daftar rencana yang disimpan, serta SafeArea yang berisi Text agar konten tidak tertutup notch atau area sistem. Secara keseluruhan, diagram ini menggambarkan alur dari proses input rencana oleh pengguna hingga menampilkan hasilnya di halaman baru melalui Navigator.push.
+3. Lakukan capture hasil dari Langkah 14 berupa GIF, kemudian jelaskan apa yang telah Anda buat!
+
+![rslt](/IMG/rslt3gif.gif)
